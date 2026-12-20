@@ -205,10 +205,13 @@ class _TestPageState extends State<TestPage> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(color: statColor(sm.overall).withOpacity(.12), border: Border.all(color: statColor(sm.overall)), borderRadius: BorderRadius.circular(8)),
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${t('avg')}: ${fmt(sm.avg, 2)} %', style: const TextStyle(fontWeight: FontWeight.bold)),
-                Text('${t('req')}: ${rep.f['req']}'),
-              ]),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('${t('avg')}: ${fmt(sm.avg, 2)} %', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  Text('${t('req')}: ${rep.f['req']}'),
+                ]),
+              ),
+              const SizedBox(width: 8),
               Column(children: [Text(t('overall')), chip(sm.overall)]),
             ]),
           ),
