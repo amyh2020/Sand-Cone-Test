@@ -1,0 +1,111 @@
+part of 'main.dart';
+
+const credit = 'تصميم : م / أحمد جمال  01029288681';
+
+Widget creditBox(BuildContext c) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+      color: Theme.of(c).colorScheme.primary,
+      child: const Directionality(
+        textDirection: TextDirection.rtl,
+        child: Text(credit, textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+      ),
+    );
+
+// ───────────────────────── Localization ─────────────────────────
+final lang = ValueNotifier<String>('ar');
+bool get ar => lang.value == 'ar';
+String t(String k) {
+  final v = _s[k];
+  if (v == null) return k;
+  return ar ? v[1] : v[0];
+}
+
+const _s = <String, List<String>>{
+  'app': ['Sand Cone Test', 'اختبار المخروط الرملي'],
+  'title': ['FIELD DENSITY TEST SHEET — SAND CONE METHOD', 'نموذج اختبار الكثافة الحقلية — طريقة المخروط الرملي'],
+  'std': ['Standard Reference: ASTM D1556 / AASHTO T191', 'المواصفة القياسية: ASTM D1556 / AASHTO T191'],
+  'reports': ['Saved Reports', 'التقارير المحفوظة'],
+  'newTest': ['New Test', 'اختبار جديد'],
+  'empty': ['No reports yet.\nTap “New Test” to start.', 'لا توجد تقارير بعد.\nاضغط «اختبار جديد» للبدء.'],
+  'search': ['Search…', 'بحث…'],
+  'del': ['Delete', 'حذف'],
+  'dup': ['Duplicate', 'نسخ'],
+  'confirm': ['Delete this report?', 'حذف هذا التقرير؟'],
+  'cancel': ['Cancel', 'إلغاء'],
+  'ok': ['OK', 'موافق'],
+  'save': ['Save', 'حفظ'],
+  'pdf': ['PDF Report', 'تقرير PDF'],
+  'share': ['Share PDF', 'مشاركة PDF'],
+  'err': ['Error', 'خطأ'],
+  'settings': ['Default Calibration', 'المعايرة الافتراضية'],
+  'settingsHint': ['Applied to new tests', 'تُطبق على الاختبارات الجديدة'],
+  'unnamed': ['(Unnamed project)', '(مشروع بدون اسم)'],
+  's1': ['1. PROJECT & TEST INFORMATION', '1. بيانات المشروع والاختبار'],
+  's2': ['2. CALIBRATION DATA (CONSTANT VALUES)', '2. بيانات المعايرة (قيم ثابتة)'],
+  's3': ['3. FIELD & LABORATORY MEASUREMENTS (INPUT)', '3. القياسات الحقلية والمعملية (إدخال)'],
+  's4': ['4. DENSITY & COMPACTION (AUTO-CALCULATED)', '4. حسابات الكثافة ونسبة الدمك (تلقائي)'],
+  'project': ['Project Name', 'اسم المشروع'],
+  'date': ['Date', 'التاريخ'],
+  'location': ['Location / Station / Offset', 'الموقع / المحطة / الاتجاه'],
+  'tester': ['Tested By', 'القائم بالاختبار'],
+  'layer': ['Layer / Material Type', 'الطبقة / نوع المادة'],
+  'proctor': ['Lab Proctor Ref. No.', 'رقم مرجع بروكتور المعملي'],
+  'maxdd': ['Max. Dry Density γd,max (g/cm³)', 'أقصى كثافة جافة معملية γd,max (جم/سم³)'],
+  'omc': ['Optimum Moisture, OMC (%)', 'محتوى الرطوبة الأمثل OMC (%)'],
+  'req': ['Required Compaction (%)', 'نسبة الدمك المطلوبة (%)'],
+  'notes': ['Specification / Notes', 'ملاحظات / المواصفة'],
+  'gsand': ['Bulk Density of Calibration Sand γsand (g/cm³)', 'الكثافة الحجمية للرمل المعاير γsand (جم/سم³)'],
+  'wcone': ['Mass of Sand to Fill Funnel + Base Plate Wcone (g)', 'وزن الرمل اللازم لملء القمع ولوح القاعدة Wcone (جم)'],
+  'rem1': ['From sand calibration test', 'من تجربة معايرة الرمل'],
+  'rem2': ['Cone & plate constant', 'ثابت القمع ولوح القاعدة'],
+  'test': ['Test', 'نقطة'],
+  'item': ['Item', 'البند'],
+  'desc': ['Description', 'البيان'],
+  'sym': ['Symbol', 'الرمز'],
+  'unit': ['Unit', 'الوحدة'],
+  'val': ['Value', 'القيمة'],
+  'step': ['Step', 'م'],
+  'formula': ['Formula', 'المعادلة'],
+  'p_w1': ['Mass of Jar + Cone + Sand (Before Test)', 'وزن الإناء + القمع + الرمل (قبل الاختبار)'],
+  'p_w2': ['Mass of Jar + Cone + Sand (After Test)', 'وزن الإناء + القمع + الرمل (بعد الاختبار)'],
+  'p_w3': ['Mass of Wet Soil from Hole + Container', 'وزن التربة الرطبة من الحفرة + الوعاء'],
+  'p_w4': ['Mass of Empty Container', 'وزن الوعاء فارغاً'],
+  'p_can': ['Moisture Can No.', 'رقم علبة الرطوبة'],
+  'p_m1': ['Mass of Can + Wet Soil', 'وزن العلبة + التربة الرطبة'],
+  'p_m2': ['Mass of Can + Dry Soil', 'وزن العلبة + التربة الجافة'],
+  'p_m3': ['Mass of Empty Moisture Can', 'وزن علبة الرطوبة فارغة'],
+  'c9': ['Total Mass of Sand Used', 'إجمالي وزن الرمل المستخدم'],
+  'c10': ['Mass of Sand in Hole', 'وزن الرمل داخل الحفرة'],
+  'c11': ['Volume of Test Hole', 'حجم الحفرة'],
+  'c12': ['Mass of Wet Soil from Hole', 'وزن التربة الرطبة من الحفرة'],
+  'c13': ['Wet (Bulk) Density', 'الكثافة الرطبة الحقلية'],
+  'c14': ['Mass of Water', 'وزن الماء'],
+  'c15': ['Mass of Dry Soil', 'وزن التربة الجافة'],
+  'c16': ['Field Moisture Content', 'محتوى الرطوبة الحقلي'],
+  'c17': ['Field Dry Density', 'الكثافة الجافة الحقلية'],
+  'c18': ['Degree of Compaction (RC)', 'درجة / نسبة الدمك (RC)'],
+  'c19': ['Compaction Status', 'حالة القبول / الرفض'],
+  'g': ['g', 'جم'],
+  'gcm3': ['g/cm³', 'جم/سم³'],
+  'cm3': ['cm³', 'سم³'],
+  'pct': ['%', '%'],
+  'dash': ['—', '—'],
+  'pass': ['PASS', 'مقبول'],
+  'fail': ['FAIL', 'مرفوض'],
+  'avg': ['Average RC', 'متوسط نسبة الدمك'],
+  'overall': ['Overall Result', 'النتيجة الإجمالية'],
+  'none': ['—', '—'],
+  'wn1': ['Test #: W2 is greater than W1', 'نقطة #: W2 أكبر من W1'],
+  'wn2': ['Test #: M2 is greater than M1', 'نقطة #: M2 أكبر من M1'],
+  'wn3': ['Test #: M3 is not less than M2', 'نقطة #: M3 ليست أقل من M2'],
+  'wn4': ['Test #: sand in hole ≤ 0, check W1, W2, Wcone', 'نقطة #: وزن الرمل في الحفرة ≤ 0، راجع W1 و W2 و Wcone'],
+  'wn5': ['Test #: RC is above 110%, check inputs', 'نقطة #: نسبة الدمك أعلى من 110%، راجع المدخلات'],
+  'warn': ['Input Warnings', 'تنبيهات الإدخال'],
+  'sig1': ['Tested By', 'القائم بالاختبار'],
+  'sig2': ['Engineer / Reviewer', 'المهندس / المراجع'],
+  'note': [
+    'Note: Enter values in cream-shaded cells; results calculate automatically. Apply ASTM D4718 oversize correction if >5% retained on 19 mm (3/4 in.) sieve.',
+    'ملاحظة: أدخل القيم في الخلايا ذات الخلفية الكريمية، وتظهر النتائج تلقائياً. يُطبق تصحيح الحصى الكبير (ASTM D4718) إذا زادت نسبة المحجوز على منخل 19 مم (3/4 بوصة) عن 5%.'
+  ],
+};
