@@ -20,9 +20,7 @@ Future<Uint8List> buildPdf(Rep r) async {
         child: pw.Text(s, textDirection: dir, textAlign: center ? pw.TextAlign.center : al, style: pw.TextStyle(font: b ? bold : reg, fontSize: fs, color: color)),
       );
 
-  pw.Widget row(List<String> v, List<int> fl, {bool b = false, PdfColor? bg, List<bool>? ctr, PdfColor? color}) => d(pw.Row(
-        textDirection: dir,
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+  pw.Widget row(List<String> v, List<int> fl, {bool b = false, PdfColor? bg, List<bool>? ctr, PdfColor? color}) => d(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.stretch,
         children: [for (var i = 0; i < v.length; i++) pw.Expanded(flex: fl[i], child: cell(v[i], b: b, bg: bg, color: color, center: ctr != null && ctr[i]))],
       ));
 
@@ -72,7 +70,7 @@ Future<Uint8List> buildPdf(Rep r) async {
           bg: x.no == 18 ? PdfColor.fromHex('#FFF3C4') : null,
           ctr: [true, false, false, true, true, true, true],
         ),
-      d(pw.Row(textDirection: dir, crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
+      d(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
         pw.Expanded(flex: 1, child: cell('19', center: true)),
         pw.Expanded(flex: 5, child: cell(t('c19'), b: true)),
         pw.Expanded(flex: 5, child: cell('RC ≥ ${v('req')} %')),
@@ -82,7 +80,7 @@ Future<Uint8List> buildPdf(Rep r) async {
       pw.SizedBox(height: 8),
       row([t('avg'), '${fmt(sm.avg, 2)} %', t('overall'), stat(sm.overall)], [4, 3, 4, 3], b: true, bg: shade),
       pw.SizedBox(height: 28),
-      d(pw.Row(textDirection: dir, mainAxisAlignment: pw.MainAxisAlignment.spaceAround, children: [
+      d(pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceAround, children: [
         pw.Column(children: [pw.Text(t('sig1'), textDirection: dir, style: pw.TextStyle(font: bold, fontSize: 9)), pw.SizedBox(height: 22), pw.Container(width: 130, height: .6, color: PdfColors.black)]),
         pw.Column(children: [pw.Text(t('sig2'), textDirection: dir, style: pw.TextStyle(font: bold, fontSize: 9)), pw.SizedBox(height: 22), pw.Container(width: 130, height: .6, color: PdfColors.black)]),
       ])),
