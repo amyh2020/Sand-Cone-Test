@@ -20,8 +20,7 @@ Future<Uint8List> buildPdf(Rep r) async {
         child: pw.Text(s, textDirection: dir, textAlign: center ? pw.TextAlign.center : al, style: pw.TextStyle(font: b ? bold : reg, fontSize: fs, color: color)),
       );
 
-  pw.Widget row(List<String> v, List<int> fl, {bool b = false, PdfColor? bg, List<bool>? ctr, PdfColor? color}) => d(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-        children: [for (var i = 0; i < v.length; i++) pw.Expanded(flex: fl[i], child: cell(v[i], b: b, bg: bg, color: color, center: ctr != null && ctr[i]))],
+  pw.Widget row(List<String> v, List<int> fl, {bool b = false, PdfColor? bg, List<bool>? ctr, PdfColor? color}) => d(pw.Row(children: [for (var i = 0; i < v.length; i++) pw.Expanded(flex: fl[i], child: cell(v[i], b: b, bg: bg, color: color, center: ctr != null && ctr[i]))],
       ));
 
   pw.Widget head(String s) => d(pw.Container(
@@ -70,7 +69,7 @@ Future<Uint8List> buildPdf(Rep r) async {
           bg: x.no == 18 ? PdfColor.fromHex('#FFF3C4') : null,
           ctr: [true, false, false, true, true, true, true],
         ),
-      d(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
+      d(pw.Row(children: [
         pw.Expanded(flex: 1, child: cell('19', center: true)),
         pw.Expanded(flex: 5, child: cell(t('c19'), b: true)),
         pw.Expanded(flex: 5, child: cell('RC ≥ ${v('req')} %')),
