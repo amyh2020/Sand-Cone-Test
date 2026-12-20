@@ -13,14 +13,14 @@ Future<Uint8List> buildPdf(Rep r) async {
 
   pw.Widget d(pw.Widget w) => pw.Directionality(textDirection: dir, child: w);
 
-  pw.Widget cell(String s, {bool b = false, bool center = false, PdfColor? bg, PdfColor? color, double fs = 8.5}) => pw.Container(
+  pw.Widget cell(String s0, {bool b = false, bool center = false, PdfColor? bg, PdfColor? color, double fs = 8.5, bool ltr = false}) => pw.Container(
         padding: const pw.EdgeInsets.symmetric(horizontal: 3, vertical: 3),
         decoration: pw.BoxDecoration(color: bg, border: pw.Border.all(width: .4, color: PdfColors.grey700)),
-        alignment: center ? pw.Alignment.center : (ar ? pw.Alignment.centerRight : pw.Alignment.centerLeft),
-        child: pw.Text(s, textDirection: dir, textAlign: center ? pw.TextAlign.center : al, style: pw.TextStyle(font: b ? bold : reg, fontSize: fs, color: color)),
+        alignment: center ? pw.Alignment.center : ((ar && !ltr) ? pw.Alignment.centerRight : pw.Alignment.centerLeft),
+        child: pw.Text(s0.replaceAll('γ', 'g_'), textDirection: ltr ? pw.TextDirection.ltr : dir, textAlign: center ? pw.TextAlign.center : (ltr ? pw.TextAlign.left : al), style: pw.TextStyle(font: b ? bold : reg, fontSize: fs, color: color)),
       );
 
-  pw.Widget row(List<String> v, List<int> fl, {bool b = false, PdfColor? bg, List<bool>? ctr, PdfColor? color}) => d(pw.Row(children: [for (var i = 0; i < v.length; i++) pw.Expanded(flex: fl[i], child: cell(v[i], b: b, bg: bg, color: color, center: ctr != null && ctr[i]))],
+  pw.Widget row(List<String> v, List<int> fl, {bool b = false, PdfColor? bg, List<bool>? ctr, PdfColor? color, int ltrCol = -1}) => d(pw.Row(children: [for (var i = 0; i < v.length; i++) pw.Expanded(flex: fl[i], child: cell(v[i], b: b, bg: bg, color: color, center: ctr != null && ctr[i], ltr: i == ltrCol))],
       ));
 
   pw.Widget head(String s) => d(pw.Container(
@@ -67,6 +67,7 @@ Future<Uint8List> buildPdf(Rep r) async {
           [1, 5, 5, 2, 2, 2, 2],
           b: x.no == 18,
           bg: x.no == 18 ? PdfColor.fromHex('#FFF3C4') : null,
+          ltrCol: 2,
           ctr: [true, false, false, true, true, true, true],
         ),
       d(pw.Row(children: [
